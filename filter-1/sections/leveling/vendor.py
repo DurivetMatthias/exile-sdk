@@ -1,5 +1,5 @@
-from app.blocks import *
 from app.actions import *
+from app.blocks import *
 from app.categories import *
 from app.conditions import *
 
@@ -37,7 +37,7 @@ rules = [
         ],
     ),
     Show([AreaLevel(67, OPERATOR.LTE), Sockets("6"), VendorStyle()]),
-    # Show([LinkedSockets("6"), VendorStyle()]),
+    Show([LinkedSockets("6"), VendorStyle()]),
     Show([MultiBaseType(["Amethyst Flask", "Quicksilver Flask"]), VendorStyle()]),
     Show([AreaLevel(16, OPERATOR.LTE), BaseType("Gold")]),
     Show([AreaLevel(67, OPERATOR.LTE), StackSize(100), BaseType("Gold")]),
@@ -49,4 +49,11 @@ rules = [
             TierStyle(TIER.EPIC),
         ]
     ),
+    # Farm alteration shards
+    Show([Class("Boots"), Rarity(RARITY.RARE, OPERATOR.EXACT), VendorStyle()]),
+    Show([Class("Gloves"), Rarity(RARITY.RARE, OPERATOR.EXACT), VendorStyle()]),
+    Show([Class("Helmets"), Rarity(RARITY.RARE, OPERATOR.EXACT), VendorStyle()]),
+    Show([Class("Rings"), Rarity(RARITY.RARE, OPERATOR.EXACT), VendorStyle()]),
+    Show([Class("Amulets"), Rarity(RARITY.RARE, OPERATOR.EXACT), VendorStyle()]),
+    Show([Class("Belts"), Rarity(RARITY.RARE, OPERATOR.EXACT), VendorStyle()]),
 ]

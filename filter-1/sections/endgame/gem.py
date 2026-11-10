@@ -1,5 +1,5 @@
-from app.blocks import *
 from app.actions import *
+from app.blocks import *
 from app.categories import *
 from app.conditions import *
 
@@ -26,6 +26,7 @@ rules = [
     ),
     Show([AreaLevel(30, OPERATOR.LTE), MultiBaseType(["Righteous Fire", "Fire Trap"])]),
     Show([MultiClass(["Support Gems", "Skill Gems"]), Quality()]),
+    Show([MultiClass(["Support Gems", "Skill Gems"]), AreaLevel(1, OPERATOR.EXACT)]),
     Hide([Class("Support Gems")]),
     Hide([Class("Skill Gems")]),
 ]

@@ -6,27 +6,10 @@ from app.rule_map import *
 
 rule_map = {
     # Currency
-    "Orb of Transmutation": RULE.HIDE,
-    "Orb of Augmentation": RULE.HIDE,
-    "Orb of Alchemy": RULE.HIDE,
-    "Orb of Chance": RULE.HIDE,
-    "Orb of Binding": RULE.HIDE,
-    "Armourer's Scrap": RULE.HIDE,
-    "Blacksmith's Whetstone": RULE.RARE,  # Only shown for spectral throw leveling
     "Chromatic Orb": RULE.EPIC,
-    "Jeweller's Orb": RULE.HIDE,
-    "Orb of Fusing": RULE.HIDE,
-    "Instilling Orb": RULE.HIDE,
-    "Enkindling Orb": RULE.HIDE,
-    "Gemcutter's Prism": RULE.HIDE,
     "Orb of Alteration": RULE.EPIC,
     "Chaos Orb": RULE.EPIC,
     "Exalted Orb": RULE.EPIC,
-    "Orb of Unmaking": RULE.HIDE,
-    "Orb of Scouring": RULE.HIDE,
-    "Blessed Orb": RULE.HIDE,
-    "Orb of Regret": RULE.HIDE,
-    "Regal Orb": RULE.HIDE,
     "Divine Orb": RULE.LEGENDARY,
     "Vaal Orb": RULE.EPIC,
     "Ancient Orb": RULE.EPIC,
@@ -148,12 +131,8 @@ rule_map = {
     "Decaying Reliquary Key": RULE.LEGENDARY,
     "Voidborn Reliquary Key": RULE.LEGENDARY,
     "Valdo's Puzzle Box": RULE.LEGENDARY,
-    "Divine Vessel": RULE.HIDE,
-    "Offering to the Goddess": RULE.HIDE,
     "Gift to the Goddess": RULE.EPIC,
     "Tribute to the Goddess": RULE.EPIC,
-    # Sanctum
-    "Forbidden Tome": RULE.HIDE,
     # Expedition
     "Astragali": RULE.EPIC,
     "Exotic Coinage": RULE.EPIC,

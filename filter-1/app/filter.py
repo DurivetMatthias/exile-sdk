@@ -15,7 +15,9 @@ from app.actions import TierStyle
 from app.categories import TIER
 
 FILTER_EXTENSION = "filter"
-FILTER_OUTPUT_PATH = f"{Path.home()}\\Documents\\My Games\\Path of Exile"
+FILTER_OUTPUT_PATH = Path().home() / "Documents" / "my games" / "Path of Exile"
+if not FILTER_OUTPUT_PATH.exists():
+    FILTER_OUTPUT_PATH = Path(".")
 
 
 def sort_by_tierstyle(a: Block):

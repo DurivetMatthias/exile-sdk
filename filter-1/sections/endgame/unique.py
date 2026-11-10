@@ -1,5 +1,5 @@
-from app.blocks import *
 from app.actions import *
+from app.blocks import *
 from app.categories import *
 from app.conditions import *
 
@@ -15,20 +15,6 @@ double_corrupt = [
     "Simple Robe",
 ]
 rules = [
-    Show(
-        [
-            Rarity(RARITY.UNIQUE),
-            MultiBaseType(tier_0),
-            TierStyle(TIER.LEGENDARY),
-        ],
-    ),
-    Show(
-        [
-            Rarity(RARITY.UNIQUE),
-            MultiBaseType(double_corrupt),
-            TierStyle(TIER.LEGENDARY),
-        ],
-    ),
     Show(
         [
             Rarity(RARITY.UNIQUE),
