@@ -11,20 +11,17 @@ class BODY_TOGGLES(StrEnum):
 
 class BOOTS_TOGGLES(StrEnum):
     ANY_ARMOUR = "any armour boots"
-    FOUR_LINK = "four link boots"
     LEVIATHAN_85 = "leviathan greaves ilvl 85"
     LEVIATHAN_86 = "leviathan greaves ilvl 86"
 
 
 class GLOVES_TOGGLES(StrEnum):
     ANY_ARMOUR = "any armour gloves"
-    FOUR_LINK = "four link gloves"
     LEVIATHAN_85 = "leviathan gauntlets ilvl 85"
 
 
 class HELMET_TOGGLES(StrEnum):
     ANY_ARMOUR = "any armour helmet"
-    FOUR_LINK = "four link helmet"
     GIANTSLAYER_85 = "giantslayer helmet ilvl 85"
     INFLUENCED = "influenced helmet"
 
@@ -53,7 +50,6 @@ class RING_TOGGLES(StrEnum):
 
 class BELT_TOGGLES(StrEnum):
     LEATHER = "leather belt"
-    LEATHER_84 = "leather belt ilvl 84"
 
     IMMORTAL_FLESH = "immortal flesh"
     MAGEBLOOD = "mageblood"
@@ -71,6 +67,19 @@ class AMULET_TOGGLES(StrEnum):
 
     SIMPLEX = "simplex amulet"
     DESTINY_OF_DEFIANCE = "destiny of defiance"
+
+
+class TIERED_TOGGLES(StrEnum):
+    ARMOUR_T2 = "any t2 armour"
+    ARMOUR_T3 = "any t3 armour"
+    ARMOUR_T4 = "any t4 armour"
+    ARMOUR_T5 = "any t5 armour"
+    LEVIATHAN_GREAVES = "tiered leviathan greaves"
+    LEVIATHAN_GAUNTLETS = "tiered leviathan gauntlets"
+
+
+class FATED_TOGGLES(StrEnum):
+    ANY = "any fated item"
 
 
 class FLASK_TOGGLES(StrEnum):
@@ -112,12 +121,24 @@ class MAP_TOGGLES(StrEnum):
     T17 = "tier 17 maps"
 
 
+class VENDOR_TOGGLES(StrEnum):
+    AREA_LEVEL_1 = "area level 1"
+    RARE_UNTIL_16 = "rare until area 16"
+    SIX_LINK = "six link"
+    GOLD_UNTIL_16 = "gold until area 16"
+    GOLD_STACK_100 = "gold stack 100"
+    GOLD_STACK_1000 = "gold stack 1000"
+    RARE_WEAPONS = "rare weapons"
+    RARE_BOOTS = "rare boots"
+    RARE_EVASION = "rare evasion gear"
+    RARE_JEWELRY = "rare jewelry"
+
+
 class CURRENCY_TOGGLES(StrEnum):
     TRANSMUTATION = "orb of transmutation"
     AUGMENTATION = "orb of augmentation"
     ALCHEMY = "orb of alchemy"
     CHANCE = "orb of chance"
-    BINDING = "orb of binding"
     ARMOURERS_SCRAP = "armourer's scrap"
     WHETSTONE = "blacksmith's whetstone"
     JEWELLERS = "jeweller's orb"
@@ -147,24 +168,21 @@ toggles = [
     # Boots
     # =====
     BOOTS_TOGGLES.ANY_ARMOUR,
-    BOOTS_TOGGLES.FOUR_LINK,
     BOOTS_TOGGLES.LEVIATHAN_85,
     BOOTS_TOGGLES.LEVIATHAN_86,
     # ======
     # Gloves
     # ======
     GLOVES_TOGGLES.ANY_ARMOUR,
-    GLOVES_TOGGLES.FOUR_LINK,
     GLOVES_TOGGLES.LEVIATHAN_85,
     # ======
     # Helmet
     # ======
     HELMET_TOGGLES.ANY_ARMOUR,
-    HELMET_TOGGLES.FOUR_LINK,
     # ======
     # Sceptre
     # ======
-    # SCEPTRE_TOGGLES.ANY,
+    SCEPTRE_TOGGLES.ANY,
     SCEPTRE_TOGGLES.VOID,
     SCEPTRE_TOGGLES.VOID_85,
     # ======
@@ -183,7 +201,6 @@ toggles = [
     # Belt
     # ====
     BELT_TOGGLES.LEATHER,
-    BELT_TOGGLES.LEATHER_84,
     BELT_TOGGLES.IMMORTAL_FLESH,
     BELT_TOGGLES.MAGEBLOOD,
     BELT_TOGGLES.HEADHUNTER,
@@ -202,7 +219,7 @@ toggles = [
     # =====
     # Flask
     # =====
-    # FLASK_TOGGLES.DIVINE,
+    FLASK_TOGGLES.DIVINE,
     FLASK_TOGGLES.QUICKSILVER,
     FLASK_TOGGLES.QUARTZ,
     FLASK_TOGGLES.SILVER,
@@ -219,8 +236,8 @@ toggles = [
     # Jewel
     # =====
     JEWEL_TOGGLES.CRIMSON,
-    # JEWEL_TOGGLES.VIRIDIAN,
-    # JEWEL_TOGGLES.COBALT,
+    JEWEL_TOGGLES.VIRIDIAN,
+    JEWEL_TOGGLES.COBALT,
     JEWEL_TOGGLES.FRACTURED,
     JEWEL_TOGGLES.SMALL_RESERVATION,
     JEWEL_TOGGLES.SMALL_RESERVATION_3,
@@ -238,6 +255,19 @@ toggles = [
     MAP_TOGGLES.T15,
     MAP_TOGGLES.T16,
     MAP_TOGGLES.T17,
+    # ======
+    # Vendor
+    # ======
+    VENDOR_TOGGLES.AREA_LEVEL_1,
+    VENDOR_TOGGLES.RARE_UNTIL_16,
+    VENDOR_TOGGLES.SIX_LINK,
+    VENDOR_TOGGLES.GOLD_UNTIL_16,
+    VENDOR_TOGGLES.GOLD_STACK_100,
+    VENDOR_TOGGLES.GOLD_STACK_1000,
+    VENDOR_TOGGLES.RARE_BOOTS,
+    VENDOR_TOGGLES.RARE_EVASION,
+    VENDOR_TOGGLES.RARE_WEAPONS,
+    VENDOR_TOGGLES.RARE_JEWELRY,
     # ========
     # Currency
     # ========
@@ -245,9 +275,8 @@ toggles = [
     CURRENCY_TOGGLES.AUGMENTATION,
     CURRENCY_TOGGLES.ALCHEMY,
     CURRENCY_TOGGLES.CHANCE,
-    CURRENCY_TOGGLES.BINDING,
-    # CURRENCY_TOGGLES.ARMOURERS_SCRAP,
-    # CURRENCY_TOGGLES.WHETSTONE,
+    CURRENCY_TOGGLES.ARMOURERS_SCRAP,
+    CURRENCY_TOGGLES.WHETSTONE,
     CURRENCY_TOGGLES.JEWELLERS,
     CURRENCY_TOGGLES.FUSING,
     CURRENCY_TOGGLES.INSTILLING,
@@ -260,5 +289,17 @@ toggles = [
     CURRENCY_TOGGLES.REGAL,
     CURRENCY_TOGGLES.DIVINE_VESSEL,
     CURRENCY_TOGGLES.OFFERING_TO_THE_GODDESS,
-    # CURRENCY_TOGGLES.FORBIDDEN_TOME,
+    CURRENCY_TOGGLES.FORBIDDEN_TOME,
+    # ======
+    # Tiered
+    # ======
+    TIERED_TOGGLES.ARMOUR_T2,
+    TIERED_TOGGLES.ARMOUR_T3,
+    TIERED_TOGGLES.ARMOUR_T4,
+    TIERED_TOGGLES.ARMOUR_T5,
+    TIERED_TOGGLES.LEVIATHAN_GREAVES,
+    TIERED_TOGGLES.LEVIATHAN_GAUNTLETS,
+    # =====
+    # Fated
+    # =====
 ]

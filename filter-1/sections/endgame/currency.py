@@ -1,5 +1,5 @@
-from app.blocks import *
 from app.actions import *
+from app.blocks import *
 from app.categories import *
 from app.conditions import *
 from app.rule_map import *
@@ -85,14 +85,6 @@ rule_map = {
     "Simulacrum Splinter": RULE.EPIC,
     "Crescent Splinter": RULE.EPIC,
     # Fragments
-    "Sacrifice at Dusk": RULE.RARE,
-    "Sacrifice at Midnight": RULE.RARE,
-    "Sacrifice at Dawn": RULE.RARE,
-    "Sacrifice at Noon": RULE.RARE,
-    "Mortal Grief": RULE.RARE,
-    "Mortal Rage": RULE.RARE,
-    "Mortal Hope": RULE.RARE,
-    "Mortal Ignorance": RULE.RARE,
     "Fragment of the Hydra": RULE.LEGENDARY,
     "Fragment of the Phoenix": RULE.LEGENDARY,
     "Fragment of the Minotaur": RULE.LEGENDARY,
@@ -190,5 +182,7 @@ rules = [
     Show([BaseType("Enshrouding Crystal", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
     Show([BaseType("Chart", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
     Show([BaseType("Ducat", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
+    Show([BaseType("Thread", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
+    Show([Class("Viscera"), TierStyle(TIER.EPIC)]),
     Hide([BaseType("Gold")]),
 ]

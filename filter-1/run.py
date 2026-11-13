@@ -1,10 +1,10 @@
-from app import filter
+from app import filter, formatting
 from app.actions import *
 from app.blocks import *
 from app.categories import *
 from app.conditions import *
 from sections.endgame import card, currency, essence, gem, heist, scrolls, unique
-from sections.leveling import flasks, spectral_throw, vendor
+from sections.leveling import flasks, spectral_throw
 from toggles import *
 
 rules = [
@@ -75,19 +75,6 @@ if BOOTS_TOGGLES.ANY_ARMOUR in toggles:
         )
     )
 
-if BOOTS_TOGGLES.FOUR_LINK in toggles:
-    rules.append(
-        Show(
-            [
-                PureArmour(),
-                Class("Boots"),
-                LinkedSockets(4),
-                Rarity(RARITY.RARE, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
-            ]
-        )
-    )
-
 if BOOTS_TOGGLES.LEVIATHAN_85 in toggles:
     rules.append(
         Show(
@@ -124,19 +111,6 @@ if GLOVES_TOGGLES.ANY_ARMOUR in toggles:
         )
     )
 
-if GLOVES_TOGGLES.FOUR_LINK in toggles:
-    rules.append(
-        Show(
-            [
-                PureArmour(),
-                Class("Gloves"),
-                LinkedSockets(4),
-                Rarity(RARITY.RARE, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
-            ]
-        )
-    )
-
 if GLOVES_TOGGLES.LEVIATHAN_85 in toggles:
     rules.append(
         Show(
@@ -155,19 +129,6 @@ if HELMET_TOGGLES.ANY_ARMOUR in toggles:
             [
                 PureArmour(),
                 Class("Helmets"),
-                Rarity(RARITY.RARE, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
-            ]
-        )
-    )
-
-if HELMET_TOGGLES.FOUR_LINK in toggles:
-    rules.append(
-        Show(
-            [
-                PureArmour(),
-                Class("Helmets"),
-                LinkedSockets(4),
                 Rarity(RARITY.RARE, OPERATOR.LTE),
                 TierStyle(TIER.EPIC),
             ]
@@ -324,18 +285,6 @@ if BELT_TOGGLES.LEATHER in toggles:
         Show(
             [
                 BaseType("Leather Belt"),
-                Rarity(RARITY.RARE, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
-            ]
-        )
-    )
-
-if BELT_TOGGLES.LEATHER_84 in toggles:
-    rules.append(
-        Show(
-            [
-                BaseType("Leather Belt"),
-                ItemLevel(84),
                 Rarity(RARITY.RARE, OPERATOR.LTE),
                 TierStyle(TIER.EPIC),
             ]
@@ -756,9 +705,6 @@ if CURRENCY_TOGGLES.ALCHEMY in toggles:
 if CURRENCY_TOGGLES.CHANCE in toggles:
     rules.append(Show([BaseType("Orb of Chance"), TierStyle(TIER.RARE)]))
 
-if CURRENCY_TOGGLES.BINDING in toggles:
-    rules.append(Show([BaseType("Orb of Binding"), TierStyle(TIER.EPIC)]))
-
 if CURRENCY_TOGGLES.ARMOURERS_SCRAP in toggles:
     rules.append(Show([BaseType("Armourer's Scrap"), TierStyle(TIER.COMMON)]))
 
@@ -804,6 +750,192 @@ if CURRENCY_TOGGLES.OFFERING_TO_THE_GODDESS in toggles:
 if CURRENCY_TOGGLES.FORBIDDEN_TOME in toggles:
     rules.append(Show([BaseType("Forbidden Tome"), TierStyle(TIER.COMMON)]))
 
+
+class VendorStyle(Condition):
+    def __str__(self):
+        return formatting.format_conditions(
+            [
+                PlayEffect(COLOR.YELLOW),
+                MinimapIcon(SIZE.SMALL, COLOR.YELLOW, SHAPE.DIAMOND),
+                SetFontSize(FONT_SIZE.LARGE),
+                SetBorderColor(RGB.YELLOW),
+                SetTextColor(RGB.YELLOW),
+            ]
+        )
+
+
+rules.append(Show([AreaLevel(1, OPERATOR.EXACT), TierStyle(TIER.COMMON)]))
+
+if VENDOR_TOGGLES.RARE_UNTIL_16 in toggles:
+    rules.append(
+        Show(
+            [
+                AreaLevel(16, OPERATOR.LTE),
+                Rarity(RARITY.RARE, OPERATOR.EXACT),
+                VendorStyle(),
+            ]
+        )
+    )
+
+if VENDOR_TOGGLES.SIX_LINK in toggles:
+    rules.append(Show([LinkedSockets("6"), VendorStyle()]))
+
+if VENDOR_TOGGLES.GOLD_UNTIL_16 in toggles:
+    rules.append(Show([AreaLevel(16, OPERATOR.LTE), BaseType("Gold")]))
+
+if VENDOR_TOGGLES.GOLD_STACK_100 in toggles:
+    rules.append(Show([AreaLevel(67, OPERATOR.LTE), StackSize(100), BaseType("Gold")]))
+
+if VENDOR_TOGGLES.GOLD_STACK_1000 in toggles:
+    rules.append(Show([StackSize(1000), BaseType("Gold")]))
+
+rules.append(
+    Show(
+        [
+            MultiClass(["Quest Items", "Atlas Upgrade Items"]),
+            BaseType("Contract", OPERATOR.NOT_EQUAL),
+            TierStyle(TIER.EPIC),
+        ]
+    )
+)
+
+if VENDOR_TOGGLES.RARE_BOOTS in toggles:
+    rules.append(
+        Show(
+            [
+                Class("Boots"),
+                Rarity(RARITY.RARE, OPERATOR.EXACT),
+                VendorStyle(),
+            ]
+        )
+    )
+
+if VENDOR_TOGGLES.RARE_EVASION in toggles:
+    rules.append(
+        Show(
+            [
+                BaseEvasion(1),
+                Height(2, OPERATOR.LTE),
+                Width(2, OPERATOR.LTE),
+                Rarity(RARITY.RARE, OPERATOR.EXACT),
+                VendorStyle(),
+            ]
+        )
+    )
+
+if VENDOR_TOGGLES.RARE_WEAPONS in toggles:
+    rules.append(
+        Show(
+            [
+                WeaponClasses(),
+                Rarity(RARITY.RARE, OPERATOR.EXACT),
+                Height(3, OPERATOR.LTE),
+                Width(1, OPERATOR.LTE),
+                VendorStyle(),
+            ]
+        )
+    )
+    rules.append(
+        Show(
+            [
+                WeaponClasses(),
+                Rarity(RARITY.RARE, OPERATOR.EXACT),
+                Height(2, OPERATOR.LTE),
+                Width(2, OPERATOR.LTE),
+                VendorStyle(),
+            ]
+        )
+    )
+
+if VENDOR_TOGGLES.RARE_JEWELRY in toggles:
+    rules.append(
+        Show(
+            [
+                JewelryClasses(),
+                Rarity(RARITY.RARE, OPERATOR.EXACT),
+                Height(1, OPERATOR.LTE),
+                Width(2, OPERATOR.LTE),
+                VendorStyle(),
+            ]
+        )
+    )
+
+if TIERED_TOGGLES.ARMOUR_T2 in toggles:
+    rules.append(
+        Show(
+            [
+                PureArmour(),
+                UnidentifiedItemTier(2),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if TIERED_TOGGLES.ARMOUR_T3 in toggles:
+    rules.append(
+        Show(
+            [
+                PureArmour(),
+                UnidentifiedItemTier(3),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if TIERED_TOGGLES.ARMOUR_T4 in toggles:
+    rules.append(
+        Show(
+            [
+                PureArmour(),
+                UnidentifiedItemTier(4),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if TIERED_TOGGLES.ARMOUR_T5 in toggles:
+    rules.append(
+        Show(
+            [
+                PureArmour(),
+                UnidentifiedItemTier(5),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if TIERED_TOGGLES.LEVIATHAN_GREAVES in toggles:
+    rules.append(
+        Show(
+            [
+                BaseType("Leviathan Greaves"),
+                UnidentifiedItemTier(2),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if TIERED_TOGGLES.LEVIATHAN_GAUNTLETS in toggles:
+    rules.append(
+        Show(
+            [
+                BaseType("Leviathan Gauntlets"),
+                UnidentifiedItemTier(2),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if FATED_TOGGLES.ANY in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
 rules.extend(
     [
         *card.rules,
@@ -815,7 +947,6 @@ rules.extend(
         *unique.rules,
         *flasks.rules,
         *spectral_throw.rules,
-        *vendor.rules,
     ]
 )
 

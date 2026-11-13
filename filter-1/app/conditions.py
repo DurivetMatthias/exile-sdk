@@ -366,10 +366,7 @@ class Rarity(Condition):
 
 
 class Replica(Condition):
-    def __init__(
-        self,
-        value: bool,
-    ):
+    def __init__(self, value: bool = True):
         self.value = value
 
     def __str__(self):
@@ -545,7 +542,7 @@ class HybridEvasionEnergyShield(Condition):
         """
 
 
-class Replica(Condition):
+class Fated(Condition):
     def __init__(
         self,
         value: bool = True,
@@ -554,7 +551,7 @@ class Replica(Condition):
 
     def __str__(self):
         return f"""
-            Replica {self.value}
+            Fated {self.value}
         """
 
 
@@ -568,6 +565,21 @@ class Foulborn(Condition):
     def __str__(self):
         return f"""
             Foulborn {self.value}
+        """
+
+
+class UnidentifiedItemTier(Condition):
+    def __init__(
+        self,
+        value: int,
+        operator: OPERATOR = OPERATOR.GTE,
+    ):
+        self.value = value
+        self.operator = operator
+
+    def __str__(self):
+        return f"""
+            UnidentifiedItemTier {self.operator} {self.value}
         """
 
 
