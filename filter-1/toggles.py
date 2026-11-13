@@ -302,4 +302,5 @@ toggles = [
     # =====
     # Fated
     # =====
+    FATED_TOGGLES.ANY,
 ]

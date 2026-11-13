@@ -399,7 +399,7 @@ if AMULET_TOGGLES.SIMPLEX in toggles:
     rules.append(
         Show(
             [
-                BaseType("Simplex Amulet", OPERATOR.CONTAINS),
+                BaseType("Simplex Amulet"),
                 TierStyle(TIER.LEGENDARY),
             ]
         )
