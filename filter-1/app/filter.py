@@ -6,13 +6,14 @@ In doing so we avoid the many to many assignment of properties and try to
 reduce it to one-to-one as much as possible
 """
 
-import os
 import datetime
+import os
 from pathlib import Path
+
 from app import formatting
 from app.blocks import Block, Hide, Show
-from app.actions import TierStyle
 from app.categories import TIER
+from app.styles import TierStyle
 
 FILTER_EXTENSION = "filter"
 FILTER_OUTPUT_PATH = Path().home() / "Documents" / "my games" / "Path of Exile"

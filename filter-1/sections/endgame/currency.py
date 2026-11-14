@@ -3,6 +3,7 @@ from app.blocks import *
 from app.categories import *
 from app.conditions import *
 from app.rule_map import *
+from app.styles import *
 
 rule_map = {
     # Currency
@@ -21,7 +22,7 @@ rule_map = {
     "Tailoring Orb": RULE.LEGENDARY,
     "Maven's Chisel of Procurement": RULE.EPIC,
     "Maven's Chisel of Proliferation": RULE.EPIC,
-    "Maven's Chisel of Scarabs": RULE.EPIC,
+    # "Maven's Chisel of Scarabs": RULE.EPIC,
     "Maven's Chisel of Avarice": RULE.EPIC,
     "Maven's Chisel of Divination": RULE.EPIC,
     "Volatile Vaal Orb": RULE.EPIC,

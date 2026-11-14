@@ -1,7 +1,8 @@
-from app.blocks import *
 from app.actions import *
+from app.blocks import *
 from app.categories import *
 from app.conditions import *
+from app.styles import *
 
 best_in_slot_items = [
     "Foliate Brooch",

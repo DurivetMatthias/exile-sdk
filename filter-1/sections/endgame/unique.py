@@ -2,6 +2,7 @@ from app.actions import *
 from app.blocks import *
 from app.categories import *
 from app.conditions import *
+from app.styles import *
 
 tier_0 = [
     "Leather Belt",

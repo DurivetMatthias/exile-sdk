@@ -1,7 +1,8 @@
-from app.blocks import *
 from app.actions import *
+from app.blocks import *
 from app.categories import *
 from app.conditions import *
+from app.styles import *
 
 
 def level_to_stack_rule(area_level):

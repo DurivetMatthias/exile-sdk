@@ -1,6 +1,5 @@
 from app.categories import *
 from app.conditions import Condition
-from app import formatting
 
 
 class PlayAlertSound(Condition):
@@ -120,43 +119,3 @@ class CustomAlertSound(Condition):
         return f"""
             CustomAlertSound "{self.audio_file}" {self.volume}
         """
-
-
-class TierStyle(Condition):
-    def __init__(self, tier: TIER):
-        self.tier = tier
-
-    def __str__(self):
-        # default for common
-        color = COLOR.WHITE
-        rgb = RGB.WHITE
-        basic_sound = BASIC_SOUND.ELECTRICITY
-        volume = VOLUME.QUIET
-
-        if self.tier == TIER.RARE:
-            color = COLOR.BLUE
-            rgb = RGB.BLUE
-            basic_sound = BASIC_SOUND.PUNCH
-            volume = VOLUME.MEDIUM
-
-        if self.tier == TIER.EPIC:
-            color = COLOR.PURPLE
-            rgb = RGB.PURPLE
-            basic_sound = BASIC_SOUND.GUN
-            volume = VOLUME.MEDIUM
-
-        if self.tier == TIER.LEGENDARY:
-            color = COLOR.ORANGE
-            rgb = RGB.ORANGE
-            basic_sound = BASIC_SOUND.TINK
-            volume = VOLUME.LOUD
-
-        child_conditions = [
-            PlayEffect(color),
-            MinimapIcon(SIZE.SMALL, color, SHAPE.CIRCLE),
-            SetBorderColor(rgb),
-            PlayAlertSound(basic_sound, volume),
-            SetFontSize(FONT_SIZE.LARGE),
-        ]
-
-        return formatting.format_conditions(child_conditions)
