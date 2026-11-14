@@ -183,7 +183,18 @@ rules = [
     Show([BaseType("Enshrouding Crystal", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
     Show([BaseType("Chart", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
     Show([BaseType("Ducat", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
-    Show([BaseType("Thread", OPERATOR.CONTAINS), TierStyle(TIER.EPIC)]),
     Show([Class("Viscera"), TierStyle(TIER.EPIC)]),
     Hide([BaseType("Gold")]),
+    # Treads
+    Show([BaseType("Expedition Thread"), ExpeditionStyle()]),
+    Show([BaseType("Ritual Thread"), RitualStyle()]),
+    Show([BaseType("Breach Thread"), BreachStyle()]),
+    Show([BaseType("Abyss Thread"), AbyssStyle()]),
+    # still need a style
+    Show([BaseType("Legion Thread"), DeliriumStyle()]),
+    Show([BaseType("Bestiary Thread"), DeliriumStyle()]),
+    Show([BaseType("Incursion Thread"), DeliriumStyle()]),
+    Show([BaseType("Ultimatum Thread"), DeliriumStyle()]),
+    Show([BaseType("Betrayal Thread"), DeliriumStyle()]),
+    Show([BaseType("Blight Thread"), DeliriumStyle()]),
 ]
