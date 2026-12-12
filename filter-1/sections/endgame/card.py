@@ -9,6 +9,7 @@ rule_map = {
     # Common
     "Grave Knowledge": RULE.COMMON,
     # Rare
+    "Disdain": RULE.RARE,
     "Lucky Deck": RULE.RARE,
     "More is Never Enough": RULE.RARE,
     "The Cache": RULE.RARE,
@@ -88,10 +89,13 @@ rule_map = {
     "The Shortcut": RULE.LEGENDARY,
     "The Slumbering Beast": RULE.LEGENDARY,
     "Unrequited Love": RULE.LEGENDARY,
+    "Call To The First Ones": RULE.LEGENDARY,
     # New cards
     "Pearls Before Swine": RULE.LEGENDARY,
     "Energy Sword": RULE.LEGENDARY,
     "Divine Shard": RULE.RARE,
+    "Runic Luck": RULE.EPIC,
+    "Deathly Designs": RULE.LEGENDARY,
 }
 
 

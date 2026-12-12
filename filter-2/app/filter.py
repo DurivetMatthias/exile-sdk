@@ -14,6 +14,7 @@ from app import formatting
 from app.actions import *
 from app.blocks import *
 from app.categories import *
+from app.styles import *
 
 FILTER_EXTENSION = "filter"
 FILTER_OUTPUT_PATH = Path().home() / "Documents" / "my games" / "Path of Exile 2"

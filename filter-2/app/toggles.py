@@ -18,6 +18,7 @@ class GEM_TOGGLES(StrEnum):
 
 class CURRENCY_TOGGLES(StrEnum):
     SCROLL_OF_WISDOM = "Scroll of Wisdom"
+    REGAL_SHARD = "Regal Shard"
     ARTIFICER = "Artificer's Orb"
     ARCANIST = "Arcanist's Etcher"
     ARMOURER = "Armourer's Scrap"
@@ -74,10 +75,13 @@ class RING_TOGGLES(StrEnum):
     RESISTANCE_BASE = "Bases with resistances"
     T1_RESISTANCE_BASE = "Bases with resistances with maximum Item Level"
     KALANDRAS_TOUCH = "Kalandra's Touch"
+    TAMING_COMPONENTS = "The Taming"
 
 
 class HELMET_TOGGLES(StrEnum):
-    ANY_ARMOUR = "Any Armour base"
+    ANY = "any hemet"
+    ANY_ARMOUR = "Any Armour helmet"
+    ANY_ARMOUR_EVASION = "Any armour evasion helmet"
     IMPERIAL = "Imperial Helmet"
     T1_IMPERIAL = "Imperial Helmet with maximum Item Level"
     ANY_EVASION = "Any Evasion base"
@@ -87,7 +91,9 @@ class HELMET_TOGGLES(StrEnum):
 
 
 class GLOVES_TOGGLES(StrEnum):
-    ANY_ARMOUR = "Any Armour base"
+    ANY = "any gloves"
+    ANY_ARMOUR = "Any Armour gloves"
+    ANY_ARMOUR_EVASION = "Any armour evasion gloves"
     MASSIVE = "Massive Mitts"
     T1_MASSIVE = "Massive Mitts with maximum Item Level"
     ANY_EVASION = "Any Evasion base"
@@ -96,7 +102,9 @@ class GLOVES_TOGGLES(StrEnum):
 
 
 class BOOTS_TOGGLES(StrEnum):
-    ANY_ARMOUR = "Any Armour base"
+    ANY = "any boots"
+    ANY_ARMOUR = "Any Armour boots"
+    ANY_ARMOUR_EVASION = "Any armour evasion boots"
     TASALIAN = "Tasalian Greaves"
     T1_TASALIAN = "Tasalian Greaves with maximum Item Level"
     ANY_EVASION = "Any Evasion base"
@@ -105,7 +113,9 @@ class BOOTS_TOGGLES(StrEnum):
 
 
 class BODY_TOGGLES(StrEnum):
+    ANY = "any body"
     ANY_ARMOUR = "Any Armour base"
+    ANY_ARMOUR_EVASION = "Any armour evasion base"
     SOLDIER = "Soldier Cuirass"
     T1_SOLDIER = "Soldier Cuirass with maximum Item Level"
     ANY_EVASION = "Any Evasion base"
@@ -115,7 +125,8 @@ class BODY_TOGGLES(StrEnum):
 
 
 class MACE_TOGGLES(StrEnum):
-    ANY = "Any mace"
+    ANY_ONE_HAND = "Any one hand mace"
+    ANY_TWO_HAND = "Any two hand mace"
     DAZE = "Fortified or Structured"
     T1_DAZE = "Fortified or Structured and T1 Melee Levels"
 
@@ -138,11 +149,49 @@ class QUIVER_TOGGLES(StrEnum):
     T1_VISCERAL = "Visceral Quiver with maximum Item Level"
 
 
+class QUARTERSTAFF_TOGGLES(StrEnum):
+    ANY = "Any quarterstaff"
+
+
+class SWORD_TOGGLES(StrEnum):
+    ANY_ONE_HAND = "Any one hand sword"
+    ANY_TWO_HAND = "Any two hand sword"
+
+
+class DAGGER_TOGGLES(StrEnum):
+    ANY = "Any dagger"
+
+
+class SPEAR_TOGGLES(StrEnum):
+    ANY = "Any spear"
+
+
+class BUCKLER_TOGGLES(StrEnum):
+    ANY = "Any buckler"
+
+
+class STAVES_TOGGLES(StrEnum):
+    ANY = "Any staff"
+
+
+class WANDS_TOGGLES(StrEnum):
+    ANY = "Any wand"
+
+
 class OTHER_TOGGLES(StrEnum):
     SEKHEMA = "trial of sekhema key"
     CHAOS = "trial of chaos key"
     GREATER_RUNE = "good greater runes"
     UNIQUES = "Any unique"
+
+
+class VENDOR_TOGGLES(StrEnum):
+    ACT_1_RARE = "act 1 rares"
+    ACT_2_RARE = "act 2 rares"
+    ACT_3_RARE = "act 3 rares"
+    ACT_4_RARE = "act 4 rares"
+    ACT_5_RARE = "act 5 rares"
+    ACT_6_RARE = "act 6 rares"
 
 
 toggles = [
@@ -165,12 +214,13 @@ toggles = [
     GEM_TOGGLES.SPIRIT_19,
     GEM_TOGGLES.SPIRIT_20,
     # Currency
-    # CURRENCY_TOGGLES.SCROLL_OF_WISDOM,
+    CURRENCY_TOGGLES.SCROLL_OF_WISDOM,
+    CURRENCY_TOGGLES.REGAL_SHARD,
     CURRENCY_TOGGLES.ARTIFICER,
     # CURRENCY_TOGGLES.ARCANIST,
     CURRENCY_TOGGLES.ARMOURER,
     CURRENCY_TOGGLES.BLACKSMITH,
-    # CURRENCY_TOGGLES.LESSER_JEWELLER,
+    CURRENCY_TOGGLES.LESSER_JEWELLER,
     CURRENCY_TOGGLES.GREATER_JEWELLER,
     # Jewel
     JEWEL_TOGGLES.RUBY,
@@ -210,50 +260,26 @@ toggles = [
     RING_TOGGLES.RESISTANCE_BASE,
     RING_TOGGLES.T1_RESISTANCE_BASE,
     RING_TOGGLES.KALANDRAS_TOUCH,
-    # Helmet
-    # HELMET_TOGGLES.ANY_ARMOUR,
-    # HELMET_TOGGLES.IMPERIAL,
-    # HELMET_TOGGLES.T1_IMPERIAL,
-    HELMET_TOGGLES.ANY_EVASION,
-    HELMET_TOGGLES.FREEBOOTER,
-    HELMET_TOGGLES.T1_FREEBOOTER,
+    RING_TOGGLES.TAMING_COMPONENTS,
+    # Gear
+    HELMET_TOGGLES.ANY_ARMOUR,
+    HELMET_TOGGLES.ANY_ARMOUR_EVASION,
     HELMET_TOGGLES.CONSTRICTING_COMMAND,
-    # Gloves
-    # GLOVES_TOGGLES.ANY_ARMOUR,
-    # GLOVES_TOGGLES.MASSIVE,
-    # GLOVES_TOGGLES.T1_MASSIVE,
-    GLOVES_TOGGLES.ANY_EVASION,
-    GLOVES_TOGGLES.POLISHED,
-    GLOVES_TOGGLES.T1_POLISHED,
-    # Boots
-    # BOOTS_TOGGLES.ANY_ARMOUR,
-    # BOOTS_TOGGLES.TASALIAN,
-    # BOOTS_TOGGLES.T1_TASALIAN,
-    BOOTS_TOGGLES.ANY_EVASION,
-    BOOTS_TOGGLES.DRAKESKIN,
-    BOOTS_TOGGLES.T1_DRAKESKIN,
-    # Body Armour
-    # BODY_TOGGLES.ANY_ARMOUR,
-    # BODY_TOGGLES.SOLDIER,
-    # BODY_TOGGLES.T1_SOLDIER,
-    BODY_TOGGLES.ANY_EVASION,
-    BODY_TOGGLES.CORSAIR,
-    BODY_TOGGLES.T1_CORSAIR,
-    # BODY_TOGGLES.BRASS_DOME,
-    # Mace
-    # MACE_TOGGLES.ANY,
-    # MACE_TOGGLES.DAZE,
-    # MACE_TOGGLES.T1_DAZE,
-    # Shield
-    # SHIELD_TOGGLES.ANY,
-    # SHIELD_TOGGLES.TAWHOAN,
-    # SHIELD_TOGGLES.T1_TAWHOAN,
-    # Bow
-    BOW_TOGGLES.ANY,
-    BOW_TOGGLES.OBLITERATOR,
-    BOW_TOGGLES.T1_OBLITERATOR,
-    # Quiver
-    QUIVER_TOGGLES.ANY,
-    QUIVER_TOGGLES.VISCERAL,
-    QUIVER_TOGGLES.T1_VISCERAL,
+    GLOVES_TOGGLES.ANY_ARMOUR,
+    GLOVES_TOGGLES.ANY_ARMOUR_EVASION,
+    BOOTS_TOGGLES.ANY_ARMOUR,
+    BOOTS_TOGGLES.ANY_ARMOUR_EVASION,
+    BODY_TOGGLES.ANY_ARMOUR,
+    BODY_TOGGLES.ANY_ARMOUR_EVASION,
+    BODY_TOGGLES.BRASS_DOME,
+    # Weapons
+    SWORD_TOGGLES.ANY_ONE_HAND,
+    QUARTERSTAFF_TOGGLES.ANY,
+    # Vendor
+    VENDOR_TOGGLES.ACT_1_RARE,
+    VENDOR_TOGGLES.ACT_2_RARE,
+    VENDOR_TOGGLES.ACT_3_RARE,
+    VENDOR_TOGGLES.ACT_4_RARE,
+    VENDOR_TOGGLES.ACT_5_RARE,
+    VENDOR_TOGGLES.ACT_6_RARE,
 ]

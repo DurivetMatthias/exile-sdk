@@ -69,7 +69,7 @@ rules.append(
                     "Body Armours",
                     "Crossbows",
                     "Spears",
-                    "Shields",
+                    "Crest Shields",
                 ],
                 OPERATOR.NOT_EQUAL,
             ),
@@ -304,9 +304,29 @@ rules.append(Show([OffhandClasses(), Sockets(2), TierStyle(TIER.LEGENDARY)]))
 rules.append(Show([TwoHandedWeaponClasses(), Sockets(3), TierStyle(TIER.LEGENDARY)]))
 rules.append(Show([OneHandedWeaponClasses(), Sockets(2), TierStyle(TIER.LEGENDARY)]))
 
-rules.append(Show([InActOne(), Rarity(RARITY.RARE), VendorStyle()]))
-
 rules.append(Show([Class("Waystones"), TierStyle(TIER.EPIC)]))
+
+# =============================================================================
+# Vendor
+# =============================================================================
+
+if VENDOR_TOGGLES.ACT_1_RARE in toggles:
+    rules.append(Show([InActOne(), Rarity(RARITY.RARE), VendorStyle()]))
+
+if VENDOR_TOGGLES.ACT_2_RARE in toggles:
+    rules.append(Show([InActTwo(), Rarity(RARITY.RARE), VendorStyle()]))
+
+if VENDOR_TOGGLES.ACT_3_RARE in toggles:
+    rules.append(Show([InActThree(), Rarity(RARITY.RARE), VendorStyle()]))
+
+if VENDOR_TOGGLES.ACT_4_RARE in toggles:
+    rules.append(Show([InActFour(), Rarity(RARITY.RARE), VendorStyle()]))
+
+if VENDOR_TOGGLES.ACT_5_RARE in toggles:
+    rules.append(Show([InActFive(), Rarity(RARITY.RARE), VendorStyle()]))
+
+if VENDOR_TOGGLES.ACT_6_RARE in toggles:
+    rules.append(Show([InActSix(), Rarity(RARITY.RARE), VendorStyle()]))
 
 # =============================================================================
 # Gem
@@ -468,6 +488,9 @@ rules.extend(
 if CURRENCY_TOGGLES.SCROLL_OF_WISDOM in toggles:
     rules.append(Show([BaseType("Scroll of Wisdom"), TierStyle(TIER.COMMON)]))
 
+if CURRENCY_TOGGLES.REGAL_SHARD in toggles:
+    rules.append(Show([BaseType("Regal Shard"), TierStyle(TIER.COMMON)]))
+
 if CURRENCY_TOGGLES.ARTIFICER in toggles:
     rules.append(Show([BaseType("Artificer's Orb"), TierStyle(TIER.RARE)]))
 
@@ -485,6 +508,37 @@ if CURRENCY_TOGGLES.LESSER_JEWELLER in toggles:
 
 if CURRENCY_TOGGLES.GREATER_JEWELLER in toggles:
     rules.append(Show([BaseType("Greater Jeweller's Orb"), TierStyle(TIER.LEGENDARY)]))
+
+# New stuff
+rules.append(
+    Show(
+        [
+            MultiBaseType(
+                [
+                    "Crimson Iron",
+                    "Sanguine Iron",
+                    "Sovereign Iron",
+                    "Crimson Copper",
+                    "Scarlet Hide",
+                    "Incurable Hide",
+                    "Undying Hide",
+                    "Crimson Leather",
+                    "Vermilion Gold",
+                    "Auric Gold",
+                    "Eternal Gold",
+                    "Crimson Silver",
+                    "Raw Bloodstone",
+                    "Bloodvial of Komaki",
+                    "Bloodvial of Eldra",
+                    "Bloodvial of Rithva",
+                    "Bloodvial of Sevira",
+                    "Mark of Silas",
+                ]
+            ),
+            TierStyle(TIER.EPIC),
+        ]
+    )
+)
 
 # =============================================================================
 # Jewel
@@ -553,7 +607,22 @@ rules.append(Hide([MultiClass(["Life Flasks", "Mana Flasks"])]))
 
 if FLASK_TOGGLES.ANY in toggles:
     rules.append(
-        Show([MultiClass(["Life Flasks", "Mana Flasks"]), TierStyle(TIER.COMMON)])
+        Show(
+            [
+                Class("Life Flasks"),
+                BaseType("Lesser Life Flask", OPERATOR.NOT_EQUAL),
+                TierStyle(TIER.COMMON),
+            ]
+        )
+    )
+    rules.append(
+        Show(
+            [
+                Class("Mana Flasks"),
+                BaseType("Lesser Mana Flask", OPERATOR.NOT_EQUAL),
+                TierStyle(TIER.COMMON),
+            ]
+        )
     )
 
 if FLASK_TOGGLES.ULTIMATE_LIFE in toggles:
@@ -644,14 +713,23 @@ if RING_TOGGLES.T1_RESISTANCE_BASE in toggles:
 if RING_TOGGLES.KALANDRAS_TOUCH in toggles:
     rules.append(Show([UniqueBase("Ring")]))
 
+if RING_TOGGLES.TAMING_COMPONENTS in toggles:
+    rules.append(Show([UniqueBase("Two-Stone Ring")]))
+
 # =============================================================================
 # Helmet
 # =============================================================================
 
 rules.append(Hide([AnyClass("Helmets", tier=None)]))
 
+if HELMET_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Helmets")]))
+
 if HELMET_TOGGLES.ANY_ARMOUR in toggles:
     rules.append(Show([PureArmour(), AnyClass("Helmets")]))
+
+if HELMET_TOGGLES.ANY_ARMOUR_EVASION in toggles:
+    rules.append(Show([HybridArmourEvasion(), AnyClass("Helmets")]))
 
 if HELMET_TOGGLES.IMPERIAL in toggles:
     rules.append(Show([CraftingBase("Imperial Greathelm")]))
@@ -698,8 +776,14 @@ rules.append(
     )
 )
 
+if GLOVES_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Gloves")]))
+
 if GLOVES_TOGGLES.ANY_ARMOUR in toggles:
     rules.append(Show([PureArmour(), AnyClass("Gloves")]))
+
+if GLOVES_TOGGLES.ANY_ARMOUR_EVASION in toggles:
+    rules.append(Show([HybridArmourEvasion(), AnyClass("Gloves")]))
 
 if GLOVES_TOGGLES.MASSIVE in toggles:
     rules.append(Show([CraftingBase("Massive Mitts")]))
@@ -742,8 +826,14 @@ rules.append(
     )
 )
 
+if BOOTS_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Boots")]))
+
 if BOOTS_TOGGLES.ANY_ARMOUR in toggles:
     rules.append(Show([PureArmour(), AnyClass("Boots")]))
+
+if BOOTS_TOGGLES.ANY_ARMOUR_EVASION in toggles:
+    rules.append(Show([HybridArmourEvasion(), AnyClass("Boots")]))
 
 if BOOTS_TOGGLES.TASALIAN in toggles:
     rules.append(Show([CraftingBase("Tasalian Greaves")]))
@@ -766,8 +856,14 @@ if BOOTS_TOGGLES.T1_DRAKESKIN in toggles:
 
 rules.append(Hide([AnyClass("Body Armours", tier=None)]))
 
+if BODY_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Body Armours")]))
+
 if BODY_TOGGLES.ANY_ARMOUR in toggles:
     rules.append(Show([PureArmour(), AnyClass("Body Armours")]))
+
+if BODY_TOGGLES.ANY_ARMOUR_EVASION in toggles:
+    rules.append(Show([HybridArmourEvasion(), AnyClass("Body Armours")]))
 
 if BODY_TOGGLES.SOLDIER in toggles:
     rules.append(Show([CraftingBase("Soldier Cuirass")]))
@@ -788,14 +884,19 @@ if BODY_TOGGLES.BRASS_DOME in toggles:
     rules.append(Show([UniqueBase("Champion Cuirass")]))
     rules.append(Show([ChanceBase("Champion Cuirass")]))
 
+
 # =============================================================================
-# Mace
+# Weapons
 # =============================================================================
 
 rules.append(Hide([WeaponClasses()]))
+rules.append(Hide([OffhandClasses()]))
 
-if MACE_TOGGLES.ANY in toggles:
+if MACE_TOGGLES.ANY_ONE_HAND in toggles:
     rules.append(Show([AnyClass("One Hand Maces")]))
+
+if MACE_TOGGLES.ANY_TWO_HAND in toggles:
+    rules.append(Show([AnyClass("Two Hand Maces")]))
 
 daze_base_types = ["Fortified Hammer", "Structured Hammer"]
 
@@ -807,12 +908,6 @@ if MACE_TOGGLES.T1_DAZE in toggles:
         Show([ItemLevel(81), MultiBaseType(daze_base_types), TierStyle(TIER.LEGENDARY)])
     )
 
-# =============================================================================
-# Shield
-# =============================================================================
-
-rules.append(Hide([OffhandClasses()]))
-
 if SHIELD_TOGGLES.ANY in toggles:
     rules.append(Show([PureArmour(), AnyClass("Shields")]))
 
@@ -821,10 +916,6 @@ if SHIELD_TOGGLES.TAWHOAN in toggles:
 
 if SHIELD_TOGGLES.T1_TAWHOAN in toggles:
     rules.append(Show([PerfectCraftingBase("Tawhoan Tower Shield")]))
-
-# =============================================================================
-# Bow
-# =============================================================================
 
 if BOW_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Bows")]))
@@ -835,10 +926,6 @@ if BOW_TOGGLES.OBLITERATOR in toggles:
 if BOW_TOGGLES.T1_OBLITERATOR in toggles:
     rules.append(Show([PerfectCraftingBase("Obliterator Bow")]))
 
-# =============================================================================
-# Quiver
-# =============================================================================
-
 if QUIVER_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Quivers")]))
 
@@ -848,9 +935,44 @@ if QUIVER_TOGGLES.VISCERAL in toggles:
 if QUIVER_TOGGLES.T1_VISCERAL in toggles:
     rules.append(Show([PerfectCraftingBase("Visceral Quiver", ilvl=80)]))
 
+if QUARTERSTAFF_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Quarterstaves")]))
+
+if SPEAR_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Spears")]))
+
+if BUCKLER_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Bucklers")]))
+
+if STAVES_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Staves")]))
+
+if WANDS_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Wands")]))
+
+if DAGGER_TOGGLES.ANY in toggles:
+    rules.append(Show([AnyClass("Daggers")]))
+
+if SWORD_TOGGLES.ANY_ONE_HAND in toggles:
+    rules.append(Show([AnyClass("One Hand Swords")]))
+
+if SWORD_TOGGLES.ANY_TWO_HAND in toggles:
+    rules.append(Show([AnyClass("Two Hand Swords")]))
+
+
+# =============================================================================
+# Second weapon set for movement
+# =============================================================================
+
+rules.append(
+    Show([InActOne(), BaseType("Changeling Talisman"), TierStyle(TIER.COMMON)])
+)
+rules.append(Show([InActOne(), BaseType("Glass Shank"), TierStyle(TIER.COMMON)]))
+
 # =============================================================================
 # Generate filter
 # =============================================================================
 
 rules.append(Show([InActOne()]))
+
 filter.generate(rules, "main")

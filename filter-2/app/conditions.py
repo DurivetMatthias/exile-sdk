@@ -1,6 +1,7 @@
 from app import formatting
 from app.actions import *
 from app.categories import *
+from app.styles import *
 
 
 class AreaLevel(Condition):
@@ -706,7 +707,9 @@ class OffhandClasses(Condition):
             [
                 "Foci",
                 "Quivers",
-                "Shields",
+                "Tower Shields",
+                "Crest Shields",
+                "Targes",
                 "Bucklers",
             ]
         )
@@ -733,6 +736,31 @@ class InHighTierMaps(Condition):
 class InActOne(Condition):
     def __str__(self):
         return str(AreaLevel(15, OPERATOR.LTE))
+
+
+class InActTwo(Condition):
+    def __str__(self):
+        return str(AreaLevel(32, OPERATOR.LTE))
+
+
+class InActThree(Condition):
+    def __str__(self):
+        return str(AreaLevel(45, OPERATOR.LTE))
+
+
+class InActFour(Condition):
+    def __str__(self):
+        return str(AreaLevel(50, OPERATOR.LTE))
+
+
+class InActFive(Condition):
+    def __str__(self):
+        return str(AreaLevel(58, OPERATOR.LTE))
+
+
+class InActSix(Condition):
+    def __str__(self):
+        return str(AreaLevel(64, OPERATOR.LTE))
 
 
 class CraftingBase(Condition):

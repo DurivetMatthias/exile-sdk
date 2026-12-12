@@ -31,6 +31,10 @@ rule_map = {
     "Sacred Orb": RULE.LEGENDARY,
     "Refracting Fog": RULE.LEGENDARY,
     "Scrying Orb": RULE.LEGENDARY,
+    # Foulborn
+    "Foulborn Orb of Augmentation": RULE.LEGENDARY,
+    "Foulborn Regal Orb": RULE.LEGENDARY,
+    "Foulborn Exalted Orb": RULE.LEGENDARY,
     # Exotic currency
     "Orb of Intention": RULE.LEGENDARY,
     "Orb of Unravelling": RULE.LEGENDARY,
@@ -41,6 +45,8 @@ rule_map = {
     "Redeemer's Exalted Orb": RULE.LEGENDARY,
     "Hunter's Exalted Orb": RULE.LEGENDARY,
     "Warlord's Exalted Orb": RULE.LEGENDARY,
+    "Originator's Exalted Orb": RULE.LEGENDARY,
+    "Primordial Exalted Orb": RULE.LEGENDARY,
     "Awakener's Orb": RULE.LEGENDARY,
     "Orb of Dominance": RULE.LEGENDARY,
     "Eldritch Chaos Orb": RULE.LEGENDARY,

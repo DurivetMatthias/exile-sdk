@@ -30,6 +30,19 @@ if BODY_TOGGLES.ANY_ARMOUR in toggles:
         )
     )
 
+if BODY_TOGGLES.FATED_ARMOUR in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                PureArmour(),
+                Class("Body Armour"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
 if BODY_TOGGLES.SIX_LINK in toggles:
     rules.append(
         Show(
@@ -76,7 +89,28 @@ if BOOTS_TOGGLES.ANY_ARMOUR in toggles:
         )
     )
 
+if BOOTS_TOGGLES.FATED_ARMOUR in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                PureArmour(),
+                Class("Boots"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
 if BOOTS_TOGGLES.LEVIATHAN_85 in toggles:
+    rules.append(
+        Show(
+            [
+                BaseType("Leviathan Greaves"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+            ]
+        )
+    )
     rules.append(
         Show(
             [
@@ -112,7 +146,28 @@ if GLOVES_TOGGLES.ANY_ARMOUR in toggles:
         )
     )
 
+if GLOVES_TOGGLES.FATED_ARMOUR in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                PureArmour(),
+                Class("Gloves"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
 if GLOVES_TOGGLES.LEVIATHAN_85 in toggles:
+    rules.append(
+        Show(
+            [
+                BaseType("Leviathan Gauntlets"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+            ]
+        )
+    )
     rules.append(
         Show(
             [
@@ -128,6 +183,19 @@ if HELMET_TOGGLES.ANY_ARMOUR in toggles:
     rules.append(
         Show(
             [
+                PureArmour(),
+                Class("Helmets"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if HELMET_TOGGLES.FATED_ARMOUR in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
                 PureArmour(),
                 Class("Helmets"),
                 Rarity(RARITY.RARE, OPERATOR.LTE),
@@ -173,6 +241,62 @@ if SCEPTRE_TOGGLES.VOID in toggles:
         )
     )
 
+if SCEPTRE_TOGGLES.FATED in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                Class("Sceptres"),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if SCEPTRE_TOGGLES.T3 in toggles:
+    rules.append(
+        Show(
+            [
+                UnidentifiedItemTier(3),
+                Class("Sceptres"),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if SCEPTRE_TOGGLES.T4 in toggles:
+    rules.append(
+        Show(
+            [
+                UnidentifiedItemTier(4),
+                Class("Sceptres"),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if SCEPTRE_TOGGLES.T5 in toggles:
+    rules.append(
+        Show(
+            [
+                UnidentifiedItemTier(5),
+                Class("Sceptres"),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if SCEPTRE_TOGGLES.VOID_FATED in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                BaseType("Void Sceptre"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
 if SCEPTRE_TOGGLES.VOID_85 in toggles:
     rules.append(
         Show(
@@ -189,6 +313,19 @@ if SHIELD_TOGGLES.ANY_ARMOUR in toggles:
     rules.append(
         Show(
             [
+                PureArmour(),
+                Class("Shields"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if SHIELD_TOGGLES.FATED_ARMOUR in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
                 PureArmour(),
                 Class("Shields"),
                 Rarity(RARITY.RARE, OPERATOR.LTE),
@@ -251,6 +388,18 @@ if RING_TOGGLES.AMETHYST in toggles:
     rules.append(
         Show(
             [
+                BaseType("Amethyst Ring"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if RING_TOGGLES.FATED_AMETHYST in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
                 BaseType("Amethyst Ring"),
                 Rarity(RARITY.RARE, OPERATOR.LTE),
                 TierStyle(TIER.EPIC),
@@ -362,6 +511,30 @@ if AMULET_TOGGLES.ONYX in toggles:
     rules.append(
         Show(
             [
+                BaseType("Onyx Amulet"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if AMULET_TOGGLES.FATED_TURQUOISE in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
+                BaseType("Turquoise Amulet"),
+                Rarity(RARITY.RARE, OPERATOR.LTE),
+                TierStyle(TIER.EPIC),
+            ]
+        )
+    )
+
+if AMULET_TOGGLES.FATED_ONYX in toggles:
+    rules.append(
+        Show(
+            [
+                Fated(),
                 BaseType("Onyx Amulet"),
                 Rarity(RARITY.RARE, OPERATOR.LTE),
                 TierStyle(TIER.EPIC),
@@ -521,7 +694,7 @@ if FLASK_TOGGLES.QUICKSILVER_85 in toggles:
                 BaseType("Quicksilver Flask"),
                 ItemLevel(85),
                 Rarity(RARITY.MAGIC, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
+                TierStyle(TIER.LEGENDARY),
             ]
         )
     )
@@ -533,7 +706,7 @@ if FLASK_TOGGLES.QUARTZ_85 in toggles:
                 BaseType("Quartz Flask"),
                 ItemLevel(85),
                 Rarity(RARITY.MAGIC, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
+                TierStyle(TIER.LEGENDARY),
             ]
         )
     )
@@ -545,7 +718,7 @@ if FLASK_TOGGLES.SILVER_85 in toggles:
                 BaseType("Silver Flask"),
                 ItemLevel(85),
                 Rarity(RARITY.MAGIC, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
+                TierStyle(TIER.LEGENDARY),
             ]
         )
     )
@@ -557,7 +730,7 @@ if FLASK_TOGGLES.GRANITE_85 in toggles:
                 BaseType("Granite Flask"),
                 ItemLevel(85),
                 Rarity(RARITY.MAGIC, OPERATOR.LTE),
-                TierStyle(TIER.EPIC),
+                TierStyle(TIER.LEGENDARY),
             ]
         )
     )
@@ -572,7 +745,11 @@ if JEWEL_TOGGLES.COBALT in toggles:
     rules.append(Show([BaseType("Cobalt Jewel"), TierStyle(TIER.COMMON)]))
 
 if JEWEL_TOGGLES.FRACTURED in toggles:
-    rules.append(Show([FracturedItem(), Class("Jewel"), TierStyle(TIER.EPIC)]))
+    rules.append(Show([FracturedItem(), Class("Jewel"), TierStyle(TIER.LEGENDARY)]))
+
+if JEWEL_TOGGLES.VEILED in toggles:
+    rules.append(Show([VeiledPrefix(), Class("Jewel"), TierStyle(TIER.LEGENDARY)]))
+    rules.append(Show([VeiledSuffix(), Class("Jewel"), TierStyle(TIER.LEGENDARY)]))
 
 if JEWEL_TOGGLES.MEDIUM_FIRE in toggles:
     rules.append(
@@ -781,6 +958,9 @@ if VENDOR_TOGGLES.RARE_UNTIL_16 in toggles:
 if VENDOR_TOGGLES.SIX_LINK in toggles:
     rules.append(Show([LinkedSockets("6"), VendorStyle()]))
 
+if VENDOR_TOGGLES.RGB in toggles:
+    rules.append(Show([Sockets("GRB"), VendorStyle()]))
+
 if VENDOR_TOGGLES.GOLD_UNTIL_16 in toggles:
     rules.append(Show([AreaLevel(16, OPERATOR.LTE), BaseType("Gold")]))
 
@@ -927,15 +1107,16 @@ if TIERED_TOGGLES.LEVIATHAN_GAUNTLETS in toggles:
         )
     )
 
-if FATED_TOGGLES.ANY in toggles:
-    rules.append(
-        Show(
-            [
-                Fated(),
-                TierStyle(TIER.EPIC),
-            ]
-        )
+
+rules.append(
+    Show(
+        [
+            FracturedItem(),
+            UnidentifiedItemTier(5),
+            TierStyle(TIER.EPIC),
+        ]
     )
+)
 
 rules.extend(
     [
