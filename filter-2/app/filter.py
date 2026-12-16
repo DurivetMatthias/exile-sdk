@@ -26,7 +26,7 @@ def sort_by_tierstyle(block: Block):
     """Sort by importance based on TierStyle"""
     tier = None
     for condition in block.conditions:
-        if isinstance(condition, TierStyle):
+        if isinstance(condition, (TierStyle, UniqueBase, ChanceBase)):
             tier = condition.tier
             break
 

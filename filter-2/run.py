@@ -39,7 +39,7 @@ rules.append(
                 OPERATOR.CONTAINS,
             ),
             AbyssStyle(),
-            MultiBaseType(["Tribal"], OPERATOR.NOT_EQUAL),
+            MultiBaseType(["Tribal", "inscribed Ultimatum"], OPERATOR.NOT_EQUAL),
         ]
     )
 )
@@ -70,6 +70,7 @@ rules.append(
                     "Crossbows",
                     "Spears",
                     "Crest Shields",
+                    "Two Hand Swords",
                 ],
                 OPERATOR.NOT_EQUAL,
             ),
@@ -208,8 +209,7 @@ rules.append(
     Show(
         [
             MultiBaseType(
-                ["Essence", "Cryptic Key", "Reliquary Key"],
-                OPERATOR.CONTAINS,
+                ["Essence", "Cryptic Key", "Reliquary Key"], OPERATOR.CONTAINS
             ),
             TierStyle(TIER.EPIC),
         ]
@@ -249,6 +249,9 @@ if OTHER_TOGGLES.GREATER_RUNE in toggles:
                         "Greater Desert Rune",
                         "Greater Storm Rune",
                         "Greater Glacial Rune",
+                        "Greater Adept Rune",
+                        "Greater Robust Rune",
+                        "Greater Resolve Rune",
                     ]
                 ),
                 TierStyle(TIER.EPIC),
@@ -279,6 +282,7 @@ rules.append(
                     "Cadigan's Epiphany",
                     "Astrid's Creativity",
                     "Soul Core of Tacati",
+                    "Soul Core of Citaqualotl",
                 ]
             ),
             TierStyle(TIER.LEGENDARY),
@@ -357,9 +361,9 @@ if GEM_TOGGLES.ANY in toggles:
     )
 
 gem_map = {
-    GEM_TOGGLES.SUPPORT_5: {
+    GEM_TOGGLES.SUPPORT: {
         "class": "Uncut Support Gems",
-        "level": "Level 5",
+        "level": "",
         "tier": TIER.COMMON,
     },
     GEM_TOGGLES.SKILL_16: {
@@ -544,7 +548,7 @@ rules.append(
 # Jewel
 # =============================================================================
 
-rules.append(Hide([AnyClass("Jewels", tier=None)]))
+rules.append(Hide([Class("Jewels")]))
 
 if JEWEL_TOGGLES.RUBY in toggles:
     rules.append(Show([BaseType("Ruby"), TierStyle(TIER.EPIC)]))
@@ -564,10 +568,13 @@ rules.append(Show([Class("Jewels"), Rarity(RARITY.UNIQUE), TierStyle(TIER.LEGEND
 # Charm
 # =============================================================================
 
-rules.append(Hide([AnyClass("Charms", tier=None)]))
+rules.append(Hide([Class("Charms")]))
 
 if CHARM_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Charms")]))
+
+if CHARM_TOGGLES.STONE in toggles:
+    rules.append(Show([CraftingBase("Stone Charm")]))
 
 if CHARM_TOGGLES.ANTIDOTE in toggles:
     rules.append(Show([CraftingBase("Antidote Charm")]))
@@ -580,6 +587,9 @@ if CHARM_TOGGLES.STAUNCHING in toggles:
 
 if CHARM_TOGGLES.THAWING in toggles:
     rules.append(Show([CraftingBase("Thawing Charm")]))
+
+if CHARM_TOGGLES.T1_STONE in toggles:
+    rules.append(Show([PerfectCraftingBase("Stone Charm", ilvl=83)]))
 
 if CHARM_TOGGLES.T1_ANTIDOTE in toggles:
     rules.append(Show([PerfectCraftingBase("Antidote Charm", ilvl=83)]))
@@ -626,13 +636,17 @@ if FLASK_TOGGLES.ANY in toggles:
     )
 
 if FLASK_TOGGLES.ULTIMATE_LIFE in toggles:
-    rules.append(Show([CraftingBase("Ultimate Life Flask")]))
+    rules.append(
+        Show([CraftingBase("Ultimate Life Flask", rarity_operator=OPERATOR.EXACT)])
+    )
 
 if FLASK_TOGGLES.T1_ULTIMATE_LIFE in toggles:
     rules.append(Show([PerfectCraftingBase("Ultimate Life Flask", ilvl=83)]))
 
 if FLASK_TOGGLES.ULTIMATE_MANA in toggles:
-    rules.append(Show([CraftingBase("Ultimate Mana Flask")]))
+    rules.append(
+        Show([CraftingBase("Ultimate Mana Flask", rarity_operator=OPERATOR.EXACT)])
+    )
 
 if FLASK_TOGGLES.T1_ULTIMATE_MANA in toggles:
     rules.append(Show([PerfectCraftingBase("Ultimate Mana Flask", ilvl=83)]))
@@ -644,7 +658,7 @@ if FLASK_TOGGLES.LAVIAGNAS_SPIRITS in toggles:
 # Amulet
 # =============================================================================
 
-rules.append(Hide([AnyClass("Amulets", tier=None)]))
+rules.append(Hide([Class("Amulets")]))
 
 if AMULET_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Amulets")]))
@@ -668,7 +682,7 @@ if AMULET_TOGGLES.T1_GOOD_BASE in toggles:
 # Belt
 # =============================================================================
 
-rules.append(Hide([AnyClass("Belts", tier=None)]))
+rules.append(Hide([Class("Belts")]))
 
 if BELT_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Belts")]))
@@ -691,7 +705,7 @@ if BELT_TOGGLES.HEADHUNTER in toggles:
 # Ring
 # =============================================================================
 
-rules.append(Hide([AnyClass("Rings", tier=None)]))
+rules.append(Hide([Class("Rings")]))
 
 if RING_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Rings")]))
@@ -720,7 +734,7 @@ if RING_TOGGLES.TAMING_COMPONENTS in toggles:
 # Helmet
 # =============================================================================
 
-rules.append(Hide([AnyClass("Helmets", tier=None)]))
+rules.append(Hide([Class("Helmets")]))
 
 if HELMET_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Helmets")]))
@@ -754,7 +768,7 @@ if HELMET_TOGGLES.CONSTRICTING_COMMAND in toggles:
 # Gloves
 # =============================================================================
 
-rules.append(Hide([AnyClass("Gloves", tier=None)]))
+rules.append(Hide([Class("Gloves")]))
 
 rules.append(
     Show(
@@ -785,6 +799,9 @@ if GLOVES_TOGGLES.ANY_ARMOUR in toggles:
 if GLOVES_TOGGLES.ANY_ARMOUR_EVASION in toggles:
     rules.append(Show([HybridArmourEvasion(), AnyClass("Gloves")]))
 
+if GLOVES_TOGGLES.VAAL in toggles:
+    rules.append(Show([CraftingBase("Vaal Mitts")]))
+
 if GLOVES_TOGGLES.MASSIVE in toggles:
     rules.append(Show([CraftingBase("Massive Mitts")]))
 
@@ -804,7 +821,7 @@ if GLOVES_TOGGLES.T1_POLISHED in toggles:
 # Boots
 # =============================================================================
 
-rules.append(Hide([AnyClass("Boots", tier=None)]))
+rules.append(Hide([Class("Boots")]))
 
 rules.append(
     Show(
@@ -835,6 +852,9 @@ if BOOTS_TOGGLES.ANY_ARMOUR in toggles:
 if BOOTS_TOGGLES.ANY_ARMOUR_EVASION in toggles:
     rules.append(Show([HybridArmourEvasion(), AnyClass("Boots")]))
 
+if BOOTS_TOGGLES.VAAL in toggles:
+    rules.append(Show([CraftingBase("Vaal Greaves")]))
+
 if BOOTS_TOGGLES.TASALIAN in toggles:
     rules.append(Show([CraftingBase("Tasalian Greaves")]))
 
@@ -854,7 +874,7 @@ if BOOTS_TOGGLES.T1_DRAKESKIN in toggles:
 # Body Armour
 # =============================================================================
 
-rules.append(Hide([AnyClass("Body Armours", tier=None)]))
+rules.append(Hide([Class("Body Armours")]))
 
 if BODY_TOGGLES.ANY in toggles:
     rules.append(Show([AnyClass("Body Armours")]))
@@ -865,25 +885,29 @@ if BODY_TOGGLES.ANY_ARMOUR in toggles:
 if BODY_TOGGLES.ANY_ARMOUR_EVASION in toggles:
     rules.append(Show([HybridArmourEvasion(), AnyClass("Body Armours")]))
 
-if BODY_TOGGLES.SOLDIER in toggles:
-    rules.append(Show([CraftingBase("Soldier Cuirass")]))
-
-if BODY_TOGGLES.T1_SOLDIER in toggles:
-    rules.append(Show([PerfectCraftingBase("Soldier Cuirass")]))
-
 if BODY_TOGGLES.ANY_EVASION in toggles:
     rules.append(Show([PureEvasion(), AnyClass("Body Armours")]))
 
-if BODY_TOGGLES.CORSAIR in toggles:
-    rules.append(Show([CraftingBase("Corsair Coat")]))
-
-if BODY_TOGGLES.T1_CORSAIR in toggles:
-    rules.append(Show([PerfectCraftingBase("Corsair Coat")]))
+if BODY_TOGGLES.T1 in toggles:
+    rules.append(Show([PerfectCraftingBase("Abyssal Cuirass", ilvl=79)]))
+    rules.append(Show([PerfectCraftingBase("Warlord Cuirass", ilvl=79)]))
+    rules.append(Show([PerfectCraftingBase("Ornate Plate", ilvl=79)]))
+    rules.append(Show([PerfectCraftingBase("Conqueror Plate", ilvl=79)]))
 
 if BODY_TOGGLES.BRASS_DOME in toggles:
     rules.append(Show([UniqueBase("Champion Cuirass")]))
     rules.append(Show([ChanceBase("Champion Cuirass")]))
 
+
+# =============================================================================
+# Weapons
+# =============================================================================
+
+if GEAR_TOGGLES.ANY_ARMOUR in toggles:
+    rules.append(Show([PureArmour(), AnyClass("Body Armours")]))
+    rules.append(Show([PureArmour(), AnyClass("Boots")]))
+    rules.append(Show([PureArmour(), AnyClass("Gloves")]))
+    rules.append(Show([PureArmour(), AnyClass("Helmets")]))
 
 # =============================================================================
 # Weapons
@@ -958,6 +982,22 @@ if SWORD_TOGGLES.ANY_ONE_HAND in toggles:
 
 if SWORD_TOGGLES.ANY_TWO_HAND in toggles:
     rules.append(Show([AnyClass("Two Hand Swords")]))
+
+if SWORD_TOGGLES.GREATSWORD in toggles:
+    rules.append(Show([CraftingBase("Greatsword")]))
+
+if SWORD_TOGGLES.GREENTUSK in toggles:
+    rules.append(Show([UniqueBase("Sanctuary Sword")]))
+    rules.append(Show([ChanceBase("Sanctuary Sword")]))
+    rules.append(Show([Class("One Hand Swords"), Rarity(RARITY.NORMAL)]))
+
+if SWORD_TOGGLES.T1_TWO_HAND in toggles:
+    rules.append(Show([PerfectCraftingBase("Greatsword", ilvl=80)]))
+    rules.append(Show([PerfectCraftingBase("Holy Longsword", ilvl=80)]))
+    rules.append(Show([PerfectCraftingBase("Balanced Longsword", ilvl=80)]))
+    rules.append(Show([PerfectCraftingBase("Ornate Longsword", ilvl=80)]))
+    rules.append(Show([PerfectCraftingBase("Khanda", ilvl=80)]))
+    rules.append(Show([PerfectCraftingBase("Tyrant Blade", ilvl=80)]))
 
 
 # =============================================================================
