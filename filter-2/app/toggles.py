@@ -125,7 +125,6 @@ class SWORD_TOGGLES(StrEnum):
 class OTHER_TOGGLES(StrEnum):
     SEKHEMA = "trial of sekhema key"
     CHAOS = "trial of chaos key"
-    GREATER_RUNE = "good greater runes"
     UNIQUES = "Any unique"
 
 
@@ -142,21 +141,24 @@ class VENDOR_TOGGLES(StrEnum):
 # Visit the UI from the other computer
 
 # TODO: Allow users to save sets of configurations
-# , eg. campaign preset, shield wall, swords, ...
+# eg. campaign preset, shield wall, swords, ...
+
+# TODO: translate the core logic to javascript?
+# Then a React app can allow quick editing
+# And json files will serve as persistent profiles
 
 toggles = [
     # Other
-    OTHER_TOGGLES.SEKHEMA,
     OTHER_TOGGLES.CHAOS,
-    OTHER_TOGGLES.GREATER_RUNE,
-    OTHER_TOGGLES.UNIQUES,
+    OTHER_TOGGLES.SEKHEMA,
+    # OTHER_TOGGLES.UNIQUES,
     # Gem
     GEM_TOGGLES.SUPPORT,
     GEM_TOGGLES.SKILL_19,
     GEM_TOGGLES.SKILL_20,
-    GEM_TOGGLES.SPIRIT_16,
-    GEM_TOGGLES.SPIRIT_17,
-    GEM_TOGGLES.SPIRIT_18,
+    # GEM_TOGGLES.SPIRIT_16,
+    # GEM_TOGGLES.SPIRIT_17,
+    # GEM_TOGGLES.SPIRIT_18,
     GEM_TOGGLES.SPIRIT_19,
     GEM_TOGGLES.SPIRIT_20,
     # Currency
@@ -168,11 +170,11 @@ toggles = [
     JEWEL_TOGGLES.EMERALD,
     # Charm
     CHARM_TOGGLES.T1_STONE,
-    CHARM_TOGGLES.T1_ANTIDOTE,
     CHARM_TOGGLES.T1_DOUSING,
-    CHARM_TOGGLES.T1_STAUNCHING,
     CHARM_TOGGLES.T1_THAWING,
-    CHARM_TOGGLES.UNIQUE_ANTIDOTE,
+    CHARM_TOGGLES.T1_ANTIDOTE,
+    CHARM_TOGGLES.T1_STAUNCHING,
+    # CHARM_TOGGLES.UNIQUE_ANTIDOTE,
     CHARM_TOGGLES.RITE_OF_PASSAGE,
     # Flask
     FLASK_TOGGLES.T1_ULTIMATE_LIFE,
@@ -185,15 +187,15 @@ toggles = [
     BELT_TOGGLES.MAGEBLOOD,
     BELT_TOGGLES.HEADHUNTER,
     # Ring
-    RING_TOGGLES.T1_RESISTANCE_BASE,
     RING_TOGGLES.KALANDRAS_TOUCH,
     RING_TOGGLES.TAMING_COMPONENTS,
+    RING_TOGGLES.T1_RESISTANCE_BASE,
     # Gear
-    HELMET_TOGGLES.CONSTRICTING_COMMAND,
-    GLOVES_TOGGLES.T1,
+    # BODY_TOGGLES.T1,
     BOOTS_TOGGLES.T1,
-    BODY_TOGGLES.T1,
+    GLOVES_TOGGLES.T1,
     BODY_TOGGLES.BRASS_DOME,
+    HELMET_TOGGLES.CONSTRICTING_COMMAND,
     # Weapons
     SWORD_TOGGLES.GREENTUSK,
     SWORD_TOGGLES.T1_TWO_HAND,
